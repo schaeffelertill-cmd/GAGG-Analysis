@@ -7,13 +7,13 @@ import numpy as np
 #grammer = Histogrammer()
 print("Imports complete.")
 
-voltages = [360, 365, 370, 380, 385, 400]
+voltages = list(range(335, 386, 5))
 
-fig, axes = plt.subplots(2, 3, figsize=(15, 9))
+fig, axes = plt.subplots(3, 4, figsize=(20, 9))
 
 for ax, voltage in zip(axes.flat, voltages):
 
-    path = f"mca_output/res_a1_{voltage}v.Spe"
+    path = Path("inside_box") / f"{voltage}v_05us_200gain.Spe"
 
     counts = read_spe(path)
 
@@ -24,9 +24,13 @@ for ax, voltage in zip(axes.flat, voltages):
     ax.set_title(f"{voltage} V")
     #ax.set_xlabel("Channel")
     #ax.set_ylabel("Counts")
-    ax.set_ylim(-10,30000)
-    ax.set_xlim(-10, 200)
+    ax.set_ylim(-10, 35000)
+    ax.set_xlim(-10, 250)
     ax.legend()
 
 plt.show()
+
+
+
+
 
